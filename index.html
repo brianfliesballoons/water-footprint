@@ -55,10 +55,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .row small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .step{display:flex;align-items:center;gap:6px}
 .step button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-.step button:focus-visible,select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-.step output{min-width:2.6ch;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:18px}
+.calc button:focus-visible,.calc input:focus-visible,select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.step input{width:62px;height:44px;text-align:center;font:600 18px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0}
+.calc h3{margin:0 0 4px}.calc h3.f2{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:light-dark(#fff,#111315)}
 select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
-.ans{font:600 clamp(22px,4vw,28px)/1.3 Newsreader,Georgia,serif;margin:0 0 14px}
+.ans{font:600 clamp(20px,3vw,25px)/1.3 Newsreader,Georgia,serif;position:sticky;top:0;z-index:1;background:var(--card);margin:-20px -20px 16px;padding:16px 20px 14px;border-bottom:1px solid var(--line);border-radius:16px 16px 0 0}
+.ans:empty{display:none}
 .src{font-size:15px}.src li{margin-bottom:8px}
 ol,ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:8px}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:15px;color:var(--mute)}
@@ -82,15 +87,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:15px;color
 <div><p class="lbl">Gallons used up each year in the U.S.</p><div class="bars"><div class="bar"><div class="t"><b>Crop irrigation</b><span>27.6 trillion</span></div><div class="tr" aria-hidden="true"><div class="f " style="width:100.00%"></div></div></div><div class="bar"><div class="t"><b>Hay and silage for cattle, part of crop irrigation</b><span>7.3 trillion</span></div><div class="tr" aria-hidden="true"><div class="f meat" style="width:26.34%"></div></div></div><div class="bar"><div class="t"><b>Homes and businesses on city water</b><span>1.5 trillion</span></div><div class="tr" aria-hidden="true"><div class="f " style="width:5.57%"></div></div></div><div class="bar"><div class="t"><b>Power plants, fresh water</b><span>1.1 trillion</span></div><div class="tr" aria-hidden="true"><div class="f " style="width:3.84%"></div></div></div><div class="bar"><div class="t"><b>All data centers and their power</b><span>0.23 trillion</span></div><div class="tr" aria-hidden="true"><div class="f ai" style="width:0.83%"></div></div></div></div>
 <p class="note">Data centers are partly counted in the city water and power plant bars too. Sources: <a href="https://pubs.usgs.gov/pp/1894/d/pp1894D.pdf">U.S. Geological Survey</a>, 2010–2020 average; <a href="https://par.nsf.gov/servlets/purl/10178904">Richter 2020</a>; <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf">Berkeley Lab 2024</a> and its <a href="https://escholarship.org/uc/item/33m6w3x0">2026 update</a>.</p></div></div></section>
 
-<section><div class="two"><div><h2>One AI question uses a few drops to a few tablespoons</h2>
-<p>The published numbers don’t agree, mostly because they count different things. A long question to a heavy reasoning model can go well past a few tablespoons.</p>
-<p>At Mistral’s 45 mL, it takes about 135 questions to match one flush of a <a href="https://www.epa.gov/watersense/residential-toilets">standard 1.6-gallon toilet</a>.</p></div>
-<div><table><thead><tr><th scope="col">Who measured it</th><th scope="col" class="num">Water per answer</th></tr></thead><tbody>
+<section><div class="two"><div><h2>A chat prompt takes drops to tablespoons. A coding agent takes far more.</h2>
+<p>The published numbers for a chat don’t agree, mostly because they count different things.</p>
+<p>At Mistral’s 45 mL, it takes about 135 prompts to match one flush of a <a href="https://www.epa.gov/watersense/residential-toilets">standard 1.6-gallon toilet</a>.</p>
+<p>Power users are different. Coding agents run many steps for every prompt. One climate scientist <a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">logged eight weeks of heavy use</a>, about 20 prompts a day. By my math that’s about 4 gallons of water on an average day and 14 on the heaviest one.</p></div>
+<div><table><thead><tr><th scope="col">Where it comes from</th><th scope="col" class="num">Water per prompt</th></tr></thead><tbody>
 <tr><td><a href="https://arxiv.org/abs/2508.15734">Google, 2025</a><br>Typical Gemini text question. Cooling only, not power plants.</td><td class="num">0.26 mL</td></tr>
 <tr><td><a href="https://blog.samaltman.com/the-gentle-singularity">OpenAI’s Sam Altman, 2025</a><br>Average ChatGPT question. No method given.</td><td class="num">0.32 mL</td></tr>
 <tr><td><a href="https://arxiv.org/abs/2304.03271">UC Riverside and UT Arlington</a><br>U.S. average for an older model, with power plants.</td><td class="num">17 mL</td></tr>
 <tr><td><a href="https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai">Mistral, 2025</a><br>One-page answer, counting the whole life of the hardware.</td><td class="num">45 mL</td></tr>
 <tr><td><a href="https://arxiv.org/abs/2505.09598">Jegham and others, 2025</a><br>A long question to DeepSeek’s reasoning model. An estimate.</td><td class="num">Over 200 mL</td></tr>
+<tr><td><a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">Zeke Hausfather, 2026</a><br>One prompt to a coding agent. My math from the power it used.</td><td class="num">About 730 mL</td></tr>
 </tbody></table></div></div></section>
 
 <section><div class="two"><div><h2>Peas and soy give you protein for the least water</h2>
@@ -105,19 +112,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:15px;color
 <div><p class="lbl">Gallons a day for one person</p><div class="bars"><div class="bar"><div class="t"><b>Average U.S. diet</b><span>105 gal</span></div><div class="tr" aria-hidden="true"><div class="f " style="width:100.00%"></div></div></div><div class="bar"><div class="t"><b>Vegan diet</b><span>70 gal</span></div><div class="tr" aria-hidden="true"><div class="f plant" style="width:67.34%"></div></div></div><div class="bar"><div class="t"><b>Your share of every U.S. data center</b><span>1.9 gal</span></div><div class="tr" aria-hidden="true"><div class="f ai" style="width:1.79%"></div></div></div></div>
 <p class="note">Source: <a href="https://ayhoekstra.nl/pubs/Kim-et-al-2019.pdf">Kim and others, 2020</a>, including water used abroad to grow food we import. Data center share: <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf">Berkeley Lab 2024</a>, divided by 335 million people.</p></div></div></section>
 
-<section id="calc"><div class="two"><div><h2>Try your own week</h2>
-<p>It starts near what an average American eats. The swap gives you the same protein from soy foods like tofu and soy milk.</p>
-<div class="calc"><div class="rows"></div>
-<div class="row"><label for="est">Water per AI question<small>It starts at the highest company figure</small></label></div><select id="est"></select></div></div>
-<div><p class="ans" aria-live="polite"></p><div class="bars">
+<section id="calc"><div class="two"><div><h2>Try your own numbers</h2>
+<p>Type a number or tap the buttons. The swap gives you the same protein from soy foods like tofu and soy milk.</p>
+<div class="calc"><p class="ans" aria-live="polite"></p><h3>How you use AI</h3><div class="chips" role="group" aria-label="Quick picks for AI use"></div><div class="rows ai"></div>
+<div class="row"><label for="est">Water per chat prompt<small>It starts at the highest company figure</small></label></div><select id="est"></select>
+<h3 class="f2">What you eat</h3><p class="note" style="margin:0">It starts near the U.S. average.</p><div class="rows food"></div></div></div>
+<div class="res"><p class="lbl">Gallons a day</p><div class="bars">
 <div class="bar" id="b-food"><div class="t"><b>What you eat now</b><span></span></div><div class="tr" aria-hidden="true"><div class="f meat"></div></div></div>
 <div class="bar" id="b-swap"><div class="t"><b>The same protein from soy</b><span></span></div><div class="tr" aria-hidden="true"><div class="f plant"></div></div></div>
-<div class="bar" id="b-ai"><div class="t"><b>Your AI questions</b><span></span></div><div class="tr" aria-hidden="true"><div class="f ai"></div></div></div></div>
+<div class="bar" id="b-ai"><div class="t"><b>Your AI use</b><span></span></div><div class="tr" aria-hidden="true"><div class="f ai"></div></div></div></div>
 <p class="note">Counts only these foods, only what you eat, and no rain. Food that’s thrown out would add more.</p>
 <noscript><p>The calculator needs JavaScript. Everything else on this page works without it.</p></noscript></div></div></section>
 
 <section><div class="n"><h2>What this doesn’t say</h2>
 <h3>It doesn’t say data centers are harmless</h3><p>One town can feel it. Google’s data centers in The Dalles, Oregon, used up <a href="https://www.gstatic.com/gumdrop/sustainability/google-2025-environmental-report.pdf">361 million gallons in 2024</a>. A small national number can still be a big local one.</p>
+<h3>It doesn’t say heavy AI use is nothing</h3><p>A long day of running several coding agents at once can take as much water as the soy swap saves. Try it in the calculator.</p>
 <h3>It doesn’t say AI is the whole purple square</h3><p>Data centers also run streaming, email and everything else online. AI is only part of it.</p>
 <h3>It doesn’t say every healthy diet saves water</h3><p>One U.S. study found that following the government’s food guidelines would <a href="https://iopscience.iop.org/article/10.1088/1748-9326/aa8494">raise water use 15%</a>, because people would eat more dairy, fruit and vegetables. What you swap in matters.</p></div></section>
 
@@ -128,65 +137,63 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:15px;color
 <li><b>Data centers.</b> <a href="https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf">Berkeley Lab, 2024</a>, pages 55 to 57: 66 billion liters for cooling and nearly 800 billion liters at the power plants that run them, in 2023. Together that’s about 229 billion gallons. The power part includes water that evaporates from dam reservoirs, which some people argue shouldn’t count. Leaving it out would make data centers look smaller.</li>
 <li><b>The 2030 figure.</b> My arithmetic: the top forecast of 843 terawatt-hours in <a href="https://escholarship.org/uc/item/33m6w3x0">Berkeley Lab’s update</a>, times 2023’s water per unit of power.</li>
 <li><b>Diets and foods.</b> <a href="https://ayhoekstra.nl/pubs/Kim-et-al-2019.pdf">Kim and others, 2020</a>, with the <a href="https://data.mendeley.com/datasets/g8n8w8snmj/3">data files</a>. U.S. rows only. The food figures leave out fish ponds, and the diet figures include them.</li>
+<li><b>Coding agents.</b> <a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">Zeke Hausfather’s log</a> works out to about 150 watt-hours a prompt, with a range of 60 to 290. I multiplied that by 4.9 liters of water per kilowatt-hour, the 2023 U.S. data center average from Berkeley Lab. That gives about 730 mL, and could be 290 to 1,400. It’s one person’s use of Claude Code, and Anthropic hasn’t published its own figure.</li>
 <li><b>The calculator.</b> A serving is 4 ounces of meat, one 50-gram egg or one cup of milk, times that food’s water per kilogram.</li>
 </ul></div></section>
 </main>
 <footer>Made by Brian Lynch, a hot air balloon pilot in Los Angeles. Found a mistake? <a href="https://github.com/brianfliesballoons/water-footprint/issues">Tell me on GitHub</a>.</footer></div>
-<script>window.WATER_CALC={"foods": [{"key": "beef", "label": "Beef", "unit": "4-ounce servings a week", "start": 3, "gal": 11.100906954856143, "swapGal": 1.1885720775796456}, {"key": "chicken", "label": "Chicken", "unit": "4-ounce servings a week", "start": 4, "gal": 5.601979707896424, "swapGal": 1.0701873776949509}, {"key": "pork", "label": "Pork", "unit": "4-ounce servings a week", "start": 3, "gal": 13.805734483337256, "swapGal": 0.9209608002640983}, {"key": "eggs", "label": "Eggs", "unit": "eggs a week", "start": 4, "gal": 1.7224017813751278, "swapGal": 0.42413585513886876}, {"key": "milk", "label": "Milk", "unit": "cups a week", "start": 3, "gal": 2.9263923272026244, "swapGal": 0.617773930162151}], "ai": {"start": 20, "pick": 3, "estimates": [{"label": "0.26 mL (Google)", "mL": 0.26}, {"label": "0.32 mL (OpenAI)", "mL": 0.32}, {"label": "17 mL (older model)", "mL": 16.904}, {"label": "45 mL (Mistral)", "mL": 45}, {"label": "200 mL (long reasoning)", "mL": 200}]}};</script><script>// The calculator. Every number it uses is in FOODS and AI below, each one named on the page with its source.
-// Water = irrigation and other water taken from rivers, lakes and wells (rain is never counted), in U.S. gallons.
+<script>window.WATER_CALC={"foods": [{"key": "beef", "label": "Beef", "unit": "4-ounce servings a week", "start": 3, "step": 1, "max": 100, "gal": 11.100906954856143, "swapGal": 1.1885720775796456}, {"key": "chicken", "label": "Chicken", "unit": "4-ounce servings a week", "start": 4, "step": 1, "max": 100, "gal": 5.601979707896424, "swapGal": 1.0701873776949509}, {"key": "pork", "label": "Pork", "unit": "4-ounce servings a week", "start": 3, "step": 1, "max": 100, "gal": 13.805734483337256, "swapGal": 0.9209608002640983}, {"key": "eggs", "label": "Eggs", "unit": "eggs a week", "start": 4, "step": 1, "max": 100, "gal": 1.7224017813751278, "swapGal": 0.42413585513886876}, {"key": "milk", "label": "Milk", "unit": "cups a week", "start": 3, "step": 1, "max": 100, "gal": 2.9263923272026244, "swapGal": 0.617773930162151}], "use": [{"key": "q", "label": "AI prompts a day", "unit": "ChatGPT, Gemini, Claude and others", "start": 20, "step": 5, "max": 2000}, {"key": "a", "label": "Coding agent prompts a day", "unit": "Claude Code, Codex and others", "start": 0, "step": 5, "max": 1000}], "presets": [{"label": "Light", "q": 5, "a": 0}, {"label": "Daily", "q": 20, "a": 0}, {"label": "Heavy", "q": 100, "a": 0}, {"label": "Power user", "q": 100, "a": 20}], "agentML": 729.7752808988763, "pick": 3, "estimates": [{"label": "0.26 mL (Google)", "mL": 0.26}, {"label": "0.32 mL (OpenAI)", "mL": 0.32}, {"label": "17 mL (older model)", "mL": 16.904}, {"label": "45 mL (Mistral)", "mL": 45}, {"label": "200 mL (long reasoning)", "mL": 200}]};</script><script>// The calculator. Every number it uses comes from WATER_CALC, each one named on the page with its source.
+// Water = water used up from rivers, lakes and wells (rain is never counted), in U.S. gallons.
 (function () {
-  const C = window.WATER_CALC; if (!C) return;
-  const root = document.getElementById('calc'); if (!root) return;
-  const state = {};
-  const fmt = n => n >= 100 ? Math.round(n).toLocaleString('en-US') : n >= 10 ? n.toFixed(0) : n >= 1 ? n.toFixed(1) : n.toFixed(2);
-  const rows = root.querySelector('.rows');
-  C.foods.forEach(f => {
-    state[f.key] = f.start;
+  const C = window.WATER_CALC, root = document.getElementById('calc'); if (!C || !root) return;
+  const state = {}, max = {};
+  const $ = id => document.getElementById(id);
+  const fmt = n => n >= 100 ? Math.round(n).toLocaleString('en-US') : n >= 10 ? n.toFixed(0) : n >= 1 || n === 0 ? n.toFixed(n === 0 ? 0 : 1) : n >= .01 ? n.toFixed(2) : 'under 0.01';
+  const times = x => x >= 10 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1);
+  function row(box, f) {
+    state[f.key] = f.start; max[f.key] = f.max;
     const r = document.createElement('div'); r.className = 'row';
-    r.innerHTML = `<label id="l-${f.key}">${f.label}<small>${f.unit}</small></label>
-      <div class="step"><button type="button" aria-label="Fewer ${f.label.toLowerCase()}" data-k="${f.key}" data-d="-1">−</button>
-      <output aria-labelledby="l-${f.key}" aria-live="polite" id="o-${f.key}">${f.start}</output>
-      <button type="button" aria-label="More ${f.label.toLowerCase()}" data-k="${f.key}" data-d="1">+</button></div>`;
-    rows.appendChild(r);
+    r.innerHTML = `<label for="o-${f.key}">${f.label}<small>${f.unit}</small></label>
+      <div class="step"><button type="button" aria-label="Fewer: ${f.label}" data-k="${f.key}" data-d="${-f.step}">−</button>
+      <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" id="o-${f.key}" data-n="${f.key}" value="${f.start}">
+      <button type="button" aria-label="More: ${f.label}" data-k="${f.key}" data-d="${f.step}">+</button></div>`;
+    box.appendChild(r);
+  }
+  C.use.forEach(f => row(root.querySelector('.rows.ai'), f));
+  C.foods.forEach(f => row(root.querySelector('.rows.food'), f));
+  const chips = root.querySelector('.chips');
+  C.presets.forEach(p => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = p.label; b.dataset.q = p.q; b.dataset.a = p.a; chips.appendChild(b);
   });
-  const ai = C.ai; state.q = ai.start;
-  const ar = document.createElement('div'); ar.className = 'row';
-  ar.innerHTML = `<label id="l-q">AI questions<small>a day</small></label><div class="step"><button type="button" aria-label="Fewer AI questions" data-k="q" data-d="-5">−</button><output aria-labelledby="l-q" aria-live="polite" id="o-q">${ai.start}</output><button type="button" aria-label="More AI questions" data-k="q" data-d="5">+</button></div>`;
-  rows.appendChild(ar);
-  const sel = root.querySelector('select');
-  ai.estimates.forEach((e, i) => { const o = document.createElement('option'); o.value = i; o.textContent = e.label; if (i === ai.pick) o.selected = true; sel.appendChild(o); });
+  const sel = $('est');
+  C.estimates.forEach((e, i) => { const o = document.createElement('option'); o.value = i; o.textContent = e.label; o.selected = i === C.pick; sel.appendChild(o); });
+  const put = (k, v, keep) => { state[k] = Math.max(0, Math.min(max[k], Math.round(v) || 0)); if (!keep) $('o-' + k).value = state[k]; };
   root.addEventListener('click', ev => {
-    const b = ev.target.closest('button[data-k]'); if (!b) return;
-    const k = b.dataset.k, max = k === 'q' ? 500 : 30;
-    state[k] = Math.max(0, Math.min(max, state[k] + +b.dataset.d));
-    document.getElementById('o-' + k).textContent = state[k];
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.k) put(b.dataset.k, state[b.dataset.k] + +b.dataset.d);
+    else if (b.dataset.q) { put('q', +b.dataset.q); put('a', +b.dataset.a); }
     draw();
   });
+  root.addEventListener('input', ev => { const k = ev.target.dataset.n; if (k) { put(k, +ev.target.value.replace(/\D/g, ''), true); draw(); } });
+  root.addEventListener('focusin', ev => { if (ev.target.dataset.n) ev.target.select(); });
+  root.addEventListener('focusout', ev => { const k = ev.target.dataset.n; if (k) put(k, state[k]); });
   sel.addEventListener('change', draw);
   function draw() {
-    // a week of servings → gallons a day; the swap gives the same protein from soy foods
     let food = 0, swap = 0;
-    C.foods.forEach(f => { const perDay = state[f.key] / 7; food += perDay * f.gal; swap += perDay * f.swapGal; });
+    C.foods.forEach(f => { food += state[f.key] / 7 * f.gal; swap += state[f.key] / 7 * f.swapGal; });
     const save = Math.max(0, food - swap);
-    const mL = ai.estimates[+sel.value].mL;
-    const aiGal = state.q * mL / 3785.41;
-    const max = Math.max(food, swap, aiGal, 1e-9);
-    const set = (id, v) => {
-      const el = root.querySelector('#' + id);
-      el.querySelector('.f').style.width = (v / max * 100) + '%';
-      el.querySelector('span').textContent = fmt(v) + ' gal a day';
-    };
-    set('b-food', food); set('b-swap', swap); set('b-ai', aiGal);
-    const a = root.querySelector('.ans');
-    if (food === 0 && aiGal === 0) a.textContent = 'Add something you eat or ask to see the comparison.';
-    else if (save === 0) a.textContent = `You already eat plants. Your AI questions use about ${fmt(aiGal)} gallons a day.`;
-    else if (aiGal === 0) a.textContent = `Swapping these for soy would save about ${fmt(save)} gallons a day.`;
-    else {
-      const x = save / aiGal;
-      a.textContent = x >= 1
-        ? `Swapping these for soy would save about ${x >= 100 ? Math.round(x).toLocaleString('en-US') : x >= 10 ? Math.round(x) : x.toFixed(1)} times the water your AI questions use.`
-        : `At this estimate, your AI questions use more water than the swap would save: ${fmt(aiGal)} against ${fmt(save)} gallons a day.`;
-    }
+    const ai = (state.q * C.estimates[+sel.value].mL + state.a * C.agentML) / 3785.41;
+    const top = Math.max(food, ai, 1e-9);
+    const set = (id, v) => { const el = $(id); el.querySelector('.f').style.width = (v / top * 100) + '%'; el.querySelector('span').textContent = fmt(v) + ' gal a day'; };
+    set('b-food', food); set('b-swap', swap); set('b-ai', ai);
+    chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.q === state.q && +b.dataset.a === state.a));
+    root.querySelector('.ans').textContent =
+      !food && !ai ? 'Add what you eat or how you use AI to see the comparison.'
+      : !save ? `With none of these foods, there’s nothing to swap. Your AI use takes about ${fmt(ai)} gallons a day.`
+      : !ai ? `Swapping these foods for soy would save about ${fmt(save)} gallons a day.`
+      : save / ai >= 1.05 ? `Swapping these foods for soy would save about ${times(save / ai)} times the water your AI use takes.`
+      : save / ai > .95 ? 'Swapping these foods for soy would save about as much water as your AI use takes.'
+      : `Your AI use takes more water than this swap would save: ${fmt(ai)} gallons a day against ${fmt(save)}.`;
   }
   draw();
 })();
